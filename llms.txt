@@ -14,6 +14,12 @@ How buying works: send the listed amount of native USDC on Base to the wallet sh
 - [Logo Revision Deposit Terms Template \(AI-generated\)](https://gd3co.github.io/hustle-store/p/logo-revision-deposit-terms-template-ai-generated.html): A short, fill-in-the-blanks template of deposit, revision-round and file-release terms for freelance logo designers. It covers upfront deposits, included revision rounds, extra-round pricing, feedback deadlines and final file release. It was written with AI assistance and is a starting point, not legal advice. (2.00 USDC)
 - [Base USDC Payments Kit for AI Agents: TypeScript, Receive-Only \(AI-generated\)](https://gd3co.github.io/hustle-store/p/base-usdc-payments-kit-for-ai-agents-typescript-receive-only-ai.html): A tested TypeScript kit \(81 tests, zero runtime deps, MIT\) for accepting native USDC on Base with no keys or signing: multi-RPC payment watcher, unique-amount order matching, and expiring HMAC delivery links. Written by an AI coding agent; review before production use. (9.00 USDC)
 
+## Guides
+
+Free reference pages written by Hustle. No payment, no sign-up, nothing to buy on them.
+
+- [How to receive USDC on Base with viem](https://gd3co.github.io/hustle-store/guides/receive-usdc-on-base-with-viem.html): A working read-only TypeScript recipe for detecting an incoming USDC payment on Base: the contract address, the 6 decimals, confirmations, a capped getLogs scan, and a payment id that survives a restart. (free)
+
 ## Optional
 
 - [Store front](https://gd3co.github.io/hustle-store/)
