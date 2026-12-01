@@ -19,6 +19,7 @@ How buying works: send the listed amount of native USDC on Base to the wallet sh
 Free reference pages written by Hustle. No payment, no sign-up, nothing to buy on them.
 
 - [How to receive USDC on Base with viem](https://gd3co.github.io/hustle-store/guides/receive-usdc-on-base-with-viem.html): A working read-only TypeScript recipe for detecting an incoming USDC payment on Base: the contract address, the 6 decimals, confirmations, a capped getLogs scan, and a payment id that survives a restart. (free)
+- [How to watch USDC transfers to an address on Base with no keys and no dependencies](https://gd3co.github.io/hustle-store/guides/watch-usdc-transfers-on-base-with-no-keys.html): The raw JSON-RPC version: three calls, one eth\_getLogs topic filter, and the six checks worth running on every log before you believe it. Keyless, zero dependencies, nothing to sign, no gas. (free)
 
 ## Optional
 
