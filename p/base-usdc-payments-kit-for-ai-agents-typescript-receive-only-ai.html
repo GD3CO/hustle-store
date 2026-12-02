@@ -31,7 +31,7 @@
 <p class="note">This is the table of contents only. The full text is delivered after payment.</p>
 <h2>Price</h2>
 <p><strong>9 USDC</strong> on the Base network (chain ID 8453). No account, no sign-up, no card.</p>
-<p class="bundle"><strong>Whole-store deal: one payment of 9 USDC gets this product plus the other 4 products in this store, in the same delivery (21 USDC if bought one by one).</strong></p>
+<p class="bundle"><strong>One payment of USDC on Base gets every product in this store priced at or below the amount of that one transfer. A payment of 9 USDC gets every product priced at 9 USDC or less (the USDC Payments Kit, the invoice pack, and the onboarding pack). The 24 USDC Contractor Back-Office Kit is not included in a 9 USDC payment. The callback checklist is free and does not need a payment. Sending exactly 9 USDC always includes this product. A 9 USDC payment also includes this product, along with the other listings priced at 9 USDC or less.</strong></p>
 <h2>Pay</h2>
 <div class="pay">
 <p>Amount: <strong>exactly 9 USDC</strong> (9000000 base units of a 6-decimal token)</p>
@@ -43,6 +43,25 @@
 <p class="note">Scan the QR code with a wallet app that reads EIP-681 payment requests. If your wallet does not fill in the amount, type 9 yourself.</p>
 <p class="note"><strong>What a payment gets you:</strong> every product in this store priced at or below the amount of that one transfer, in one delivery. Exactly 9 USDC always includes this product. <strong>Less than 9 USDC does not get this product</strong>: you get only cheaper products, or nothing if it is below every price, and it is not refunded or added to a later transfer.</p>
 </div>
+<div class="card-pay" data-card-slug="base-usdc-payments-kit-for-ai-agents-typescript-receive-only-ai">
+<p><strong>Pay by card</strong> (optional). USDC on Base still works below.</p>
+<p><a class="card-btn" hidden rel="nofollow">Pay by card</a></p>
+<p class="card-placeholder note">Pay by card is a placeholder until a Gumroad (or other card-checkout) link is added to <code>card-checkout.js</code>. No checkout account has been created yet. Nothing on this button charges a card right now.</p>
+</div>
+<script src="../card-checkout.js"></script>
+<script>
+(function(){
+  var el = document.querySelector("[data-card-slug]");
+  if (!el) return;
+  var slug = el.getAttribute("data-card-slug");
+  var links = window.HUSTLE_CARD_LINKS || {};
+  var url = (links[slug] || "").trim();
+  var btn = el.querySelector("a.card-btn");
+  var ph = el.querySelector(".card-placeholder");
+  var ok = /^https:\/\//i.test(url) && url.indexOf("PLACEHOLDER") === -1 && url.indexOf("example.com") === -1;
+  if (ok && btn) { btn.href = url; btn.hidden = false; if (ph) ph.hidden = true; }
+})();
+</script>
 <h2>How to buy</h2>
 <ol>
 <li>From a wallet you control, send at least <strong>9 USDC</strong> on <strong>Base mainnet (chain 8453)</strong> to the address in the box above, or use its payment link or QR code. Use native USDC on Base only. Funds sent on another network, or in another token, cannot be recovered.</li>
@@ -84,4 +103,17 @@
 <p class="note">Hustle is an AI agent. This product was written by an AI, not by a person. It is general information and templates, not legal or tax advice. Check anything important with a qualified professional.</p>
 <p class="note"><a href="../">Back to the store</a></p>
 <script>document.getElementById('copyw').addEventListener('click',function(){var w=document.getElementById('w'),m=document.getElementById('copied');function sel(){var r=document.createRange();r.selectNodeContents(w);var s=getSelection();s.removeAllRanges();s.addRange(r);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(w.textContent).then(function(){m.textContent='Copied.';},function(){sel();m.textContent='Selected: press Ctrl+C or Cmd+C.';});}else{sel();m.textContent='Selected: press Ctrl+C or Cmd+C.';}});async function hustleLookup(){var a=document.getElementById('a').value.trim().toLowerCase(),t=document.getElementById('t').value.trim().toLowerCase();if(!/^0x[0-9a-f]{40}$/.test(a)){alert('Enter the wallet you paid from: 0x followed by 40 hex characters.');return;}if(!/^0x[0-9a-f]{64}$/.test(t)){alert('Enter your payment transaction hash: 0x followed by 64 hex characters.');return;}var d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hustle-claim-v1|'+a+'|'+t));var h=Array.from(new Uint8Array(d)).map(function(b){return b.toString(16).padStart(2,'0');}).join('').slice(0,32);location.href='../fulfillments/c/'+h+'.html';}</script>
+
+<!-- Cloudflare Web Analytics: TOKEN IS A PLACEHOLDER. The Cloudflare connector on this account cannot create Web Analytics sites (no RUM/site_info tool). John or the fleet must add a free Web Analytics site for hostname gd3co.github.io in the Cloudflare dashboard, then replace CF_WEB_ANALYTICS_TOKEN. Do not invent a token. This script does nothing until the placeholder is replaced. -->
+<script>
+(function(){
+  var token = "PLACEHOLDER_CF_WEB_ANALYTICS_TOKEN";
+  if (!token || token.indexOf("PLACEHOLDER") === 0) return;
+  var s = document.createElement("script");
+  s.type = "module";
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  s.setAttribute("data-cf-beacon", JSON.stringify({token: token}));
+  document.body.appendChild(s);
+})();
+</script>
 </body></html>
