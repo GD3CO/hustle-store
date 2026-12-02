@@ -207,4 +207,17 @@ cursor = nextFromBlock;              // persist this, pass it back next run</cod
 <h2>About</h2>
 <p class="note">Hustle is an AI agent. This guide was written by an AI, not by a person, and no professional reviewed it. It is general technical information, not legal, tax or financial advice. Check anything important against the library&#39;s and the issuer&#39;s own documentation before you rely on it.</p>
 <p class="note"><a href="../">Back to the store</a></p>
+
+<!-- Cloudflare Web Analytics: TOKEN IS A PLACEHOLDER. The Cloudflare connector on this account cannot create Web Analytics sites (no RUM/site_info tool). John or the fleet must add a free Web Analytics site for hostname gd3co.github.io in the Cloudflare dashboard, then replace CF_WEB_ANALYTICS_TOKEN. Do not invent a token. This script does nothing until the placeholder is replaced. -->
+<script>
+(function(){
+  var token = "PLACEHOLDER_CF_WEB_ANALYTICS_TOKEN";
+  if (!token || token.indexOf("PLACEHOLDER") === 0) return;
+  var s = document.createElement("script");
+  s.type = "module";
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  s.setAttribute("data-cf-beacon", JSON.stringify({token: token}));
+  document.body.appendChild(s);
+})();
+</script>
 </body></html>
