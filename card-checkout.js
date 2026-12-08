@@ -4,6 +4,9 @@
  * strings below with the real https product links. The Pay by card button on
  * each product page stays hidden until a non-placeholder https URL is set.
  * Env-style names (for a later publisher build): HUSTLE_CARD_URL_<SLUG>
+ * To wire a real Gumroad link (do not invent one):
+ *   python3 tools/wire_gumroad_url.py --slug contractor-back-office-kit --url https://gumroad.com/l/YOUR_ID
+ * The Pay by card button stays hidden until a non-placeholder https URL is set and this file is deployed.
  */
 window.HUSTLE_CARD_LINKS = {
   "contractor-back-office-kit": "",
