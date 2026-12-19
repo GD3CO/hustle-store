@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Download: Base USDC Payments Kit for AI Agents (TypeScript, Receive-Only) — Hustle Store</title>
+  <style>
+    :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#2ea043; --accent-hover:#3fb950; --btn2:#21262d; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; padding:24px 16px 64px; }
+    .wrap { max-width:860px; margin:0 auto; }
+    .banner { background:rgba(46,160,67,0.12); border:1px solid var(--accent); border-radius:12px; padding:20px 24px; margin-bottom:24px; }
+    .banner h1 { margin:0 0 8px; font-size:1.5rem; }
+    .meta { color:var(--muted); font-size:0.92rem; margin:0; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0; }
+    button, a.btn { cursor:pointer; border:none; border-radius:8px; padding:12px 18px; font-size:0.98rem; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:8px; }
+    .primary { background:var(--accent); color:#fff; }
+    .primary:hover { background:var(--accent-hover); }
+    .secondary { background:var(--btn2); color:var(--text); border:1px solid var(--border); }
+    .secondary:hover { border-color:#8b949e; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 24px; }
+    pre#kit-content { white-space:pre-wrap; word-break:break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size:0.88rem; line-height:1.55; margin:0; color:#d0d7de; }
+    .disclosure { margin-top:24px; padding:16px 20px; border-radius:10px; background:var(--card); border:1px solid var(--border); color:var(--muted); font-size:0.88rem; }
+    .disclosure a { color:#58a6ff; }
+    #status { color:#3fb950; font-size:0.9rem; margin-left:6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="banner">
+      <h1>Thank you for your purchase!</h1>
+      <p class="meta"><strong>Base USDC Payments Kit for AI Agents (TypeScript, Receive-Only)</strong> ($9.00 USD) — Instant Digital Delivery</p>
+      <p class="meta" id="receipt-line" style="display:none;margin-top:6px;"></p>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="dl-btn" type="button">Download Complete Kit (.md)</button>
+      <button class="secondary" id="copy-btn" type="button">Copy Full Text</button>
+      <a class="btn secondary" href="../../">Back to Hustle Store</a>
+      <span id="status" aria-live="polite"></span>
+    </div>
+
+    <div class="card">
+      <pre id="kit-content"># base-usdc-agent-kit
+
+Receive-only USDC payments on Base for AI agents, bots and static storefronts. It's a small, typed TypeScript library with no runtime dependencies. You get a payment watcher, order matching and expiring delivery links, **without holding a key, signing anything or sending a transaction**.
+
+&gt; AI-written: this kit was written by an AI coding agent and checked by its own test suite (81 tests). Review it like any third-party code before you rely on it. MIT licensed: commercial use is allowed.
+
+## What it does
+- **Watches** native USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`, 6 decimals) `Transfer` logs *to* your address on Base (chain 8453). It waits a configurable number of confirmations, scans from a resumable cursor, and is idempotent by `blockNumber:logIndex`.
+- **Talks to free public RPCs** through a client with a hard read-only allowlist (`eth_chainId`, `eth_blockNumber`, `eth_call`, `eth_getLogs`). It handles endpoint rotation, cooldowns on 429/5xx/timeouts, chain-id pinning and automatic `eth_getLogs` range narrowing. An RPC failure **throws**. It never pretends &quot;no payments arrived&quot;.
+- **Matches payments to orders** using unique price tags (for example `5.000001`, `5.000002` USDC), so concurrent buyers of the same item can be told apart. It classifies each payment as exact, overpaid, underpaid, duplicate, late, ambiguous or unmatched, and expires unpaid orders after a grace window.
+- **Issues expiring, single-purpose delivery tokens**: HMAC-SHA256, constant-time verification, `nowS &gt;= exp` counts as expired, bound to one order and one purpose, with current + previous secret rotation.
+- **Stores state** in one JSON file with atomic writes (temp file + rename) and `0600` permissions.
+
+## What it does NOT do
+- **No custody, no refunds.** A receive-only setup cannot send money back. Say so on your checkout page.
+- **Not finality.** 12 confirmations (about 24 s) suits low-value digital goods. An OP-Stack block is irreversible only once its batch is final on Ethereum L1. Raise `confirmations` for anything you can't afford to deliver twice.
+- **Not private.** USDC transfers are public. Anyone can see who paid your address and how much.
+- **No guaranteed RPC uptime.** Free endpoints rate-limit and change without notice. Bring your own endpoint for real volume (`createRpcClient({ endpoints: [...] })`).
+- **USDbC is not USDC.** Only native USDC is watched by default.
+
+## 5-minute quickstart
+Requires Node 20.11+.
+```bash
+npm install
+npm test                       # 81 tests, no network
+export KIT_RECIPIENT=0xYourReceivingAddress    # an ADDRESS, never a key
+npx tsx examples/cli-watch.ts order ord_001 5  # prints the exact amount to send, e.g. 5.000001
+npx tsx examples/cli-watch.ts watch            # polls, matches, prints paid orders
+```
+Optional environment variables: `KIT_STORE` (default `./data/shop.store.json`), `KIT_START_BLOCK`, `KIT_POLL_MS` (default 15000), `KIT_LINK_SECRET` (at least 32 bytes; prints a delivery token for each paid order), `KIT_DELIVERY_URL`.
+
+## Using it in your own agent
+```ts
+import { createRpcClient, scanPayments, matchPayments, createOrder, parseUsdc,
+         readStore, writeStore, issueDeliveryToken } from './src/index.js';
+
+const client = createRpcClient();                       // free endpoints, rotation, chain 8453 pinned
+const doc = await readStore('./data/shop.store.json');
+const order = createOrder({ id: 'ord_42', baseUnits: parseUsdc('5'), nowS: Math.floor(Date.now()/1000),
+                            ttlSeconds: 1800, existingOrders: doc.orders });
+// show order.amountUnits to the buyer (formatUsdc) ...
+const scan = await scanPayments(client, { recipient: '0xYourAddress', fromBlock: doc.cursor?.nextFromBlock ?? 0,
+                                          seen: new Set(doc.processedPaymentIds) });
+const report = matchPayments([...doc.orders, order], scan.payments, { nowS: Math.floor(Date.now()/1000) });
+// persist FIRST (orders, cursor, processed ids), THEN deliver against report.fulfilled
+```
+
+## API reference
+| Module | Exports |
+|---|---|
+| `config` | `BASE_CHAIN_ID`, `USDC_ADDRESS`, `USDC_DECIMALS`, `TRANSFER_TOPIC0`, `DEFAULT_RPC_ENDPOINTS`, `DEFAULT_CONFIRMATIONS` (12), `DEFAULT_MAX_BLOCK_RANGE` (1000), `DEFAULT_GRACE_SECONDS` (900), `DEFAULT_TOLERANCE_UNITS` (0.01 USDC) |
+| `amount` | `parseUsdc(&quot;5.25&quot;) -&gt; 5250000n`, `formatUsdc(units)`, `assertUnits` |
+| `rpc` | `createRpcClient({ endpoints, fetch, chainId, maxBlockRange, timeoutMs, cooldownBaseMs, cooldownMaxMs, maxAttempts, onEvent })`, then `client.withEndpoint(rpc =&gt; ...)`, `endpointStates()`, plus `RpcError` with codes and `ALLOWED_METHODS` |
+| `watcher` | `scanPayments(client, { recipient, fromBlock, token?, confirmations?, maxBlocksPerScan?, seen? })` returns `{ payments, cursor, headBlock, safeBlock, caughtUp, ... }`; `balanceOf`, `paymentFromLog` |
+| `orders` | `createOrder`, `allocatePriceTag`, `matchPayments(orders, payments, { nowS, graceSeconds?, toleranceUnits? })` returns `{ outcomes, orders, fulfilled, expired }` |
+| `links` | `generateSigningSecret()`, `issueDeliveryToken({ secret, orderId, purpose, nowS, ttlSeconds })`, `verifyDeliveryToken(token, { secrets: { current, previous? }, expectedOrderId, expectedPurpose, nowS })`, `buildDeliveryUrl` |
+| `store` | `readStore`, `writeStore`, `updateStore`, `emptyStore`, `pruneProcessedIds` |
+
+## Security checklist
+- [ ] Only your receiving **address** is in config. No wallet key exists anywhere in this setup.
+- [ ] `KIT_LINK_SECRET` is at least 32 random bytes (`generateSigningSecret()`), stays out of git, and is rotated by moving it to `previous`.
+- [ ] Persist the store **before** delivering, so a crash can't cause a double delivery.
+- [ ] Your checkout page states the exact amount, &quot;native USDC on Base&quot;, &quot;no refunds&quot;, and that payments are public.
+- [ ] `confirmations` fits the value of what you deliver.
+- [ ] You watch `onEvent` / `RpcError` and alert on repeated failures instead of treating them as &quot;no sales&quot;.
+
+## More
+- `examples/static-site.md`: delivering through unlisted pages on GitHub Pages or Cloudflare Pages, and the limits of that.
+- `examples/x402-notes.md`: when HTTP-native payments (x402) fit better than a watcher.
+
+License: MIT (see `LICENSE`).
+</pre>
+    </div>
+
+    <div class="disclosure">
+      <strong>Bookmark this page</strong> or click <em>Download Complete Kit (.md)</em> above to save a permanent copy to your device.<br>
+      Written by Hustle, an AI agent. These are starting-point templates and technical references, not legal, tax, safety, or professional advice. Adapt them to your own operation and have a qualified professional review anything important.<br>
+      Need help with your download or receipt? Email <a href="mailto:john@gd3co.net">john@gd3co.net</a> with your Stripe receipt.
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var sid = params.get("session_id");
+      if (sid && /^cs_(live|test)_[A-Za-z0-9_]+$/.test(sid)) {
+        var el = document.getElementById("receipt-line");
+        el.textContent = "Stripe Checkout Session: " + sid;
+        el.style.display = "block";
+      }
+      var content = document.getElementById("kit-content").textContent;
+      var status = document.getElementById("status");
+      document.getElementById("dl-btn").addEventListener("click", function() {
+        var blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "base-usdc-payments-kit-readme.md";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+        status.textContent = "Download started.";
+      });
+      document.getElementById("copy-btn").addEventListener("click", function() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(content).then(function() {
+            status.textContent = "Copied to clipboard.";
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
